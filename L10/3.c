@@ -24,34 +24,13 @@ typedef struct
     data n;
     adresa a;
 }student;
+student x[31];
 
-void swap(student x, student y)
+void swap(student *x, student *y)
 {
-    student a;
-    strcpy(a.nume, x.nume);
-    a.n.zi=x.n.zi;
-    a.n.luna=x.n.luna;
-    a.n.an=x.n.an;
-    strcpy(a.a.str,x.a.str);
-    a.a.nr=x.a.nr;
-    strcpy(a.a.csbl,x.a.csbl);
-    a.a.bl=x.a.bl;
-    strcpy(x.nume , y.nume);
-    x.n.zi=y.n.zi;
-    x.n.luna=y.n.luna;
-    x.n.an=y.n.an;
-    strcpy(x.a.str,y.a.str);
-    x.a.nr=y.a.nr;
-    strcpy(x.a.csbl,y.a.csbl);
-    x.a.bl=y.a.bl;
-    strcpy(y.nume , a.nume);
-    y.n.zi=a.n.zi;
-    y.n.luna=a.n.luna;
-    y.n.an=a.n.an;
-    strcpy(y.a.str,a.a.str);
-    y.a.nr=a.a.nr;
-    strcpy(y.a.csbl,a.a.csbl);
-    y.a.bl=a.a.bl;
+    student a = *x;
+    *x = *y;
+    *y = a;
 }
 
 void citire(student x[31])
@@ -72,7 +51,7 @@ void aranjare(student x[31])
         for(int j=i+1; j<=n; j++)
         if(strcmp(x[i].nume, x[j].nume)<0)
             {
-                swap(x[i], x[j]);
+                swap(&x[i], &x[j]);
             }
     }
 }
