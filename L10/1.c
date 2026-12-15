@@ -52,7 +52,7 @@ int day_in_year(Data d) {
     return total;
 }
 
-int main(){
+int main() {
     Data d = current_data();
     int day_of_the_year = day_in_year(d);
     int total_year = leap_year(d.year) ? 366 : 365;
