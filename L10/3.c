@@ -37,11 +37,11 @@ void swap(student *x, student *y)
 void citire()
 {
     scanf("%d", &n);
-    for(int i=1; i<=n; i++)
+    for (int i = 1; i <= n; i++)
     {
-        scanf("%s%d%d%d%s%d%s", &x[i].nume, &x[i].n.zi, &x[i].n.luna, &x[i].n.an, &x[i].a.str, &x[i].a.nr, &x[i].a.csbl);
-        if(strstr(x[i].a.csbl, "bl"))
-            scanf("%c", &x[i].a.bl);
+        scanf("%49s %d %d %d %50s %d %2s", x[i].nume, &x[i].n.zi, &x[i].n.luna, &x[i].n.an, x[i].a.str, &x[i].a.nr, x[i].a.csbl);
+        if (strstr(x[i].a.csbl, "bl"))
+            scanf(" %c", &x[i].a.bl);
     }
 }
 
@@ -60,22 +60,13 @@ void aranjare()
 void afisare()
 {
     for(int i=1; i<=n; i++)
-        printf("\n %s %d %d %d %s %d %s \n", x[i].nume, x[i].n.zi, x[i].n.luna, x[i].n.an, x[i].a.str, x[i].a.nr, x[i].a.csbl);
+        printf("\n%d: %s, %d, %d, %d, %s, %d, %s, \n", i, x[i].nume, x[i].n.zi, x[i].n.luna, x[i].n.an, x[i].a.str, x[i].a.nr, x[i].a.csbl);
 }
 
 int main()
 {
-
-
-    int i = 1;
-    //scanf("%s%d%d%d%s%d%s", &x[i].nume, &x[i].n.zi, &x[i].n.luna, &x[i].n.an, &x[i].a.str, &x[i].a.nr, &x[i].a.csbl);
-    //printf("%s %d %d %d %s %d %s", x[i].nume, x[i].n.zi, x[i].n.luna, x[i].n.an, x[i].a.str, x[i].a.nr, x[i].a.csbl);
     citire();
-    //aranjare();
-    swap(&x[1], &x[2]);
-    //scanf("%s%d%d%d%s%d%s", &x[i].nume, &x[i].n.zi, &x[i].n.luna, &x[i].n.an, &x[i].a.str, &x[i].a.nr, &x[i].a.csbl);
-    printf("%s %d %d %d %s %d %s", x[i].nume, x[i].n.zi, x[i].n.luna, x[i].n.an, x[i].a.str, x[i].a.nr, x[i].a.csbl);
-    //afisare();
-
+    aranjare();
+    afisare();
     return 0;
 }
