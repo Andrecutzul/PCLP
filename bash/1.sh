@@ -1,3 +1,5 @@
+#!/bin/bash
+
 cat << EOF > inventar_raw.txt
 Monitor Dell
 laptop Asus
