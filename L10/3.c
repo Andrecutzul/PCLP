@@ -24,6 +24,7 @@ typedef struct
     data n;
     adresa a;
 }student;
+student x[31];
 
 void swap(student x, student y)
 {
@@ -80,13 +81,13 @@ void aranjare(student x[31])
 void afisare(student x[31])
 {
     for(int i=1; i<=n; i++)
-        printf("%s %d %d %d %s %d %s", x[i].nume, x[i].n.zi, x[i].n.luna, x[i].n.an, x[i].a.str, x[i].a.nr, x[i].a.csbl);
+        printf("\n %s %d %d %d %s %d %s \n", x[i].nume, x[i].n.zi, x[i].n.luna, x[i].n.an, x[i].a.str, x[i].a.nr, x[i].a.csbl);
 }
 
 int main()
 {
 
-    student x[31];
+
     int i = 1;
     //scanf("%s%d%d%d%s%d%s", &x[i].nume, &x[i].n.zi, &x[i].n.luna, &x[i].n.an, &x[i].a.str, &x[i].a.nr, &x[i].a.csbl);
     //printf("%s %d %d %d %s %d %s", x[i].nume, x[i].n.zi, x[i].n.luna, x[i].n.an, x[i].a.str, x[i].a.nr, x[i].a.csbl);
